@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html manifest="505.manifest">
+<head>
+<title>ROZY GAMES • PS4 WEBKIT HOST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Install Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil diinstall ✔";setTimeout(function(){window.msgs.innerHTML="Takan Tombol PS habis tu baliak ka Internet Browser Sanak";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Gagal Install Cache! - Takan OPTIONS > Settings > Clear Website Data";};
+</script>
+<h1 style="text-align:center;">ROZY GAMES • PS4 WEBKIT HOST</h1>
+<div class="rozy-brand" style="text-align:center;margin:18px auto 24px;line-height:1.55;">
+<h1 style="margin:0;color:#f31414;">ROZY GAMES</h1>
+<h2 style="margin:4px 0 10px;font-size:18px;">KOTA SOLOK • SUMATRA BARAT</h2>
+<p style="margin:8px 0;"><a href="https://wa.me/6281270635111" style="color:#fff;text-decoration:none;font-weight:bold;">WhatsApp 0812 7063 5111</a></p>
+<h2 style="margin:12px 0 2px;font-size:19px;">JASA ISI GAME TERUPDATE</h2>
+<h3 style="margin:2px 0;font-size:16px;">SEKOTA SOLOK • TERLENGKAP SE-SUMATRA BARAT</h3>
+<h2 style="margin:14px 0 2px;color:#f31414;">GAME DISIKO PUSATNYO!</h2>
+<h3 style="margin:2px 0;font-size:16px;">DISIKO LANGKOK, MURAH LO LAI TU!</h3>
+</div>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Memulai instalasi cache Rozy Games Sanak...</h1>
+
+</body>
+</html>

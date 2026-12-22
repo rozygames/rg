@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalasi Cache Offline</title>
+<link rel="stylesheet" href="style.css">
+<style>
+html, body { min-height: 100%; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cache-panel {
+    width: min(90%, 620px);
+    box-sizing: border-box;
+    padding: 30px 22px;
+    text-align: center;
+    background: rgba(8, 8, 9, .78);
+    border: 1px solid rgba(243, 20, 20, .55);
+    border-radius: 14px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .42);
+}
+.cache-heading {
+    margin: 0 0 18px;
+    color: #fff;
+    -webkit-text-stroke: 0.7px #000;
+    paint-order: stroke fill;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+.cache-heading .brand {
+    color: #f31414;
+    -webkit-text-stroke: 0.7px #000;
+    paint-order: stroke fill;
+}
+.cache-heading .heading-text {
+    color: #fff;
+    -webkit-text-stroke: 0.7px #000;
+    paint-order: stroke fill;
+}
+#msgs {
+    margin: 0;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px, 3.5vw, 29px);
+    line-height: 1.45;
+    color: #fff;
+    -webkit-text-stroke: 0.7px #000;
+    paint-order: stroke fill;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+    body { padding: 14px; }
+    .cache-panel { width: 96%; padding: 24px 14px; }
+}
+</style>
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Install Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Berhasil diinstall ✔";setTimeout(function(){window.msgs.innerHTML="Takan Tombol PS habis tu baliak ka Internet Browser Sanak";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Gagal Install Cache! - Takan OPTIONS > Settings > Clear Website Data";};
+</script>
+<main class="cache-panel">
+    <p class="cache-heading"><span class="brand">ROZY GAMES</span> <span class="heading-text">INSTALASI CACHE OFFLINE</span></p>
+    <h1 id="msgs">Memulai instalasi cache Sanak...</h1>
+</main>
+</body>
+</html>

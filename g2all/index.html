@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ROZY GAMES • PS4 WEBKIT HOST</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    msgs.innerHTML = "Konten tidak ditemukan Sanak! Hapus data browser lalu instal ulang cache.";
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "WebKit Rozy Games untuk PS4 Firmware 5.05 dan 7.00 sampai 14.02";
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+</script>
+<h1 style="text-align:center;">ROZY GAMES • PS4 WEBKIT HOST</h1>
+<div class="rozy-brand" style="text-align:center;margin:18px auto 24px;line-height:1.55;">
+<h1 style="margin:0;color:#f31414;">ROZY GAMES</h1>
+<h2 style="margin:4px 0 10px;font-size:18px;">KOTA SOLOK • SUMATRA BARAT</h2>
+<p style="margin:8px 0;"><a href="https://wa.me/6281270635111" style="color:#fff;text-decoration:none;font-weight:bold;">WhatsApp 0812 7063 5111</a></p>
+<h2 style="margin:12px 0 2px;font-size:19px;">JASA ISI GAME TERUPDATE</h2>
+<h3 style="margin:2px 0;font-size:16px;">SEKOTA SOLOK • TERLENGKAP SE-SUMATRA BARAT</h3>
+<h2 style="margin:14px 0 2px;color:#f31414;">GAME DISIKO PUSATNYO!</h2>
+<h3 style="margin:2px 0;font-size:16px;">DISIKO LANGKOK, MURAH LO LAI TU!</h3>
+</div>
+<hr>
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Memuat: GoldHEN v2.4b19.2 Saba Banta Yo Sanak</h1>
+
+<script>
+</script>
+</body>
+</html>

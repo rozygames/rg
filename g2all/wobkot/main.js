@@ -118,4 +118,3 @@ async function main() {
 }
 
 logger.init();
-main();
